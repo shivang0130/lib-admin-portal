@@ -1,7 +1,9 @@
+//client\src\component\pages\settings\AllRoles.jsx
+
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
-import { fetchRoles, deleteRole } from "../../../../index/roleIndex/roleIndex";
+import { fetchRoles, deleteRole } from "../../../index/roleIndex/roleIndex";
 
 const LEVEL_LABEL = {
   1: "Country",

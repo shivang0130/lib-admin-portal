@@ -1,4 +1,4 @@
-//client/src/component/portalPage/RightPanel/Settings/AddRoleModal.jsx
+//client\src\component\pages\settings\AddRoleModal.jsx
 
 import { useDispatch, useSelector } from "react-redux";
 import { FiX } from "react-icons/fi";
@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import {
   createRole,
   updateRole,
-} from "../../../../index/roleIndex/roleIndex";
+} from "../../../index/roleIndex/roleIndex";
 
 const ROLE_LEVELS = [
   { value: 1, label: "Country" },

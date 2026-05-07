@@ -1,3 +1,4 @@
+// client\src\component\pages\employee\allEmployee.jsx
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchEmployees } from "../../../index/employeeIndex/employeeIndex";

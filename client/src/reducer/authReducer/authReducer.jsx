@@ -1,6 +1,10 @@
-import { createReducer } from "@reduxjs/toolkit";
+import { createReducer, createAction } from "@reduxjs/toolkit";
 import { signUp, checkAuth, login } from "../../index/authIndex/authIndex";
 
+/* ================= LOGOUT ACTION ================= */
+export const logout = createAction("auth/logout");
+
+/* ================= INITIAL STATE ================= */
 const initialState = {
   signedUp: false,
   signedIn: false,
@@ -10,9 +14,11 @@ const initialState = {
   user: null,
 };
 
+/* ================= REDUCER ================= */
 const authReducer = createReducer(initialState, (builder) => {
-  // SIGNUP
   builder
+
+    /* ================= SIGNUP ================= */
     .addCase(signUp.pending, (state) => {
       state.loading = true;
       state.error = null;
@@ -29,10 +35,9 @@ const authReducer = createReducer(initialState, (builder) => {
       state.signedUp = false;
       state.error = action.payload || "Failed to SignUp";
       state.popup = "Failed to SignUp";
-    });
+    })
 
-  // CHECK AUTH
-  builder
+    /* ================= CHECK AUTH ================= */
     .addCase(checkAuth.pending, (state) => {
       state.loading = true;
       state.error = null;
@@ -46,10 +51,9 @@ const authReducer = createReducer(initialState, (builder) => {
       state.loading = false;
       state.signedIn = false;
       state.error = action.payload;
-    });
+    })
 
-  // LOGIN
-  builder
+    /* ================= LOGIN ================= */
     .addCase(login.pending, (state) => {
       state.loading = true;
       state.error = null;
@@ -59,13 +63,27 @@ const authReducer = createReducer(initialState, (builder) => {
       state.signedIn = true;
       state.user = action.payload.user;
 
-      // Temp JWT storage — later we move to httpOnly cookie strategy
+      // ✅ Store token
       localStorage.setItem("accessToken", action.payload.accessToken);
     })
     .addCase(login.rejected, (state, action) => {
       state.loading = false;
       state.signedIn = false;
       state.error = action.payload;
+    })
+
+    /* ================= LOGOUT ================= */
+    .addCase(logout, (state) => {
+      // Reset everything cleanly
+      state.signedUp = false;
+      state.signedIn = false;
+      state.loading = false;
+      state.error = null;
+      state.popup = null;
+      state.user = null;
+
+      // 🔥 Remove token (critical)
+      localStorage.removeItem("accessToken");
     });
 });
 

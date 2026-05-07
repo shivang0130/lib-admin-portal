@@ -38,28 +38,28 @@ const authRepo = {
   },
 
   async getAllUsers() {
-  try {
-    const users = await UserAdmin.findAll({
-      attributes: [
-        "id",
-        "name",
-        "email",
-        "username",
-        "email_verified",
-        "last_login",
-        "created_at",
-      ],
-      order: [["id", "DESC"]],
-    });
+    try {
+      const users = await UserAdmin.findAll({
+        attributes: [
+          "id",
+          "name",
+          "email",
+          "username",
+          "email_verified",
+          "last_login",
+          "created_at",
+        ],
+        order: [["id", "DESC"]],
+      });
 
-    return users;
-  } catch (err) {
-    throw new CustomError(
-      err.message || "DB error on getAllUsers",
-      500
-    );
-  }
-},
+      return users;
+    } catch (err) {
+      throw new CustomError(
+        err.message || "DB error on getAllUsers",
+        500
+      );
+    }
+  },
 
   async findByEmail(email) {
     try {
@@ -107,6 +107,17 @@ const authRepo = {
       );
     } catch (err) {
       console.error("Failed to update last login:", err.message || err);
+    }
+  },
+
+  async isAnyUserExists() {
+    try {
+      const user = await UserAdmin.findOne({
+        attributes: ["id"],
+      });
+      return !!user;
+    } catch (err) {
+      throw new CustomError(err.message || "DB error", 500);
     }
   },
 };

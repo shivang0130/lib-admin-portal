@@ -1,18 +1,14 @@
-//client/src/index/roleIndex/roleIndex.js
+//client/src/index/roleIndex/roleIndex.jsx
 
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import axiosInstance from "../../api/axiosInstance";
 
 /* ================= CREATE ROLE ================= */
 export const createRole = createAsyncThunk(
   "role/createRole",
   async (payload, { rejectWithValue }) => {
     try {
-      const res = await axios.post(
-        "http://localhost:3000/auth/roles",
-        payload,
-        { withCredentials: true }
-      );
+      const res = await axiosInstance.post("/auth/roles", payload);
       return res.data.data;
     } catch (err) {
       return rejectWithValue(
@@ -22,15 +18,12 @@ export const createRole = createAsyncThunk(
   }
 );
 
-/* ================= GET ALL ROLES ================= */
+/* ================= FETCH ROLES ================= */
 export const fetchRoles = createAsyncThunk(
   "role/fetchRoles",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await axios.get(
-        "http://localhost:3000/auth/roles",
-        { withCredentials: true }
-      );
+      const res = await axiosInstance.get("/auth/roles");
       return res.data.data;
     } catch (err) {
       return rejectWithValue(
@@ -45,10 +38,9 @@ export const updateRole = createAsyncThunk(
   "role/updateRole",
   async ({ id, payload }, { rejectWithValue }) => {
     try {
-      const res = await axios.put(
-        `http://localhost:3000/auth/roles/${id}`,
-        payload,
-        { withCredentials: true }
+      const res = await axiosInstance.put(
+        `/auth/roles/${id}`,
+        payload
       );
       return res.data.data;
     } catch (err) {
@@ -62,10 +54,7 @@ export const deleteRole = createAsyncThunk(
   "role/deleteRole",
   async (id, { rejectWithValue }) => {
     try {
-      await axios.delete(
-        `http://localhost:3000/auth/roles/${id}`,
-        { withCredentials: true }
-      );
+      await axiosInstance.delete(`/auth/roles/${id}`);
       return id;
     } catch (err) {
       return rejectWithValue(err.response?.data?.message);

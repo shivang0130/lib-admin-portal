@@ -1,17 +1,14 @@
 // client/src/index/employeeIndex/employeeIndex.js
 
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import axiosInstance from "../../api/axiosInstance";
 
 /* ================= FETCH EMPLOYEES ================= */
 export const fetchEmployees = createAsyncThunk(
   "employee/fetchEmployees",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await axios.get(
-        "http://localhost:3000/auth/employees",
-        { withCredentials: true }
-      );
+      const res = await axiosInstance.get("/auth/employees");
       return res.data.data || [];
     } catch (err) {
       return rejectWithValue(
@@ -26,12 +23,10 @@ export const addEmployee = createAsyncThunk(
   "employee/addEmployee",
   async (employeeData, { rejectWithValue }) => {
     try {
-      const res = await axios.post(
-        "http://localhost:3000/auth/addemployee",
-        employeeData,
-        { withCredentials: true }
+      const res = await axiosInstance.post(
+        "/auth/addemployee",
+        employeeData
       );
-
       return res.data;
     } catch (err) {
       return rejectWithValue(
@@ -41,15 +36,14 @@ export const addEmployee = createAsyncThunk(
   }
 );
 
-
+/* ================= ASSIGN ROLE ================= */
 export const assignEmployeeRole = createAsyncThunk(
   "employee/assignRole",
   async ({ employeeId, payload }, { rejectWithValue }) => {
     try {
-      const res = await axios.post(
-        `http://localhost:3000/auth/employees/${employeeId}/roles`,
-        payload,
-        { withCredentials: true }
+      const res = await axiosInstance.post(
+        `/auth/employees/${employeeId}/roles`,
+        payload
       );
       return res.data.data;
     } catch (err) {
@@ -58,13 +52,13 @@ export const assignEmployeeRole = createAsyncThunk(
   }
 );
 
+/* ================= FETCH SCOPES ================= */
 export const fetchEmployeeScopes = createAsyncThunk(
   "employee/fetchScopes",
   async (employeeId, { rejectWithValue }) => {
     try {
-      const res = await axios.get(
-        `http://localhost:3000/auth/employees/${employeeId}/roles`,
-        { withCredentials: true }
+      const res = await axiosInstance.get(
+        `/auth/employees/${employeeId}/roles`
       );
       return res.data.data;
     } catch (err) {
@@ -73,13 +67,13 @@ export const fetchEmployeeScopes = createAsyncThunk(
   }
 );
 
+/* ================= REMOVE SCOPE ================= */
 export const removeEmployeeScope = createAsyncThunk(
   "employee/removeScope",
   async (scopeId, { rejectWithValue }) => {
     try {
-      await axios.delete(
-        `http://localhost:3000/auth/employees/roles/${scopeId}`,
-        { withCredentials: true }
+      await axiosInstance.delete(
+        `/auth/employees/roles/${scopeId}`
       );
       return scopeId;
     } catch (err) {

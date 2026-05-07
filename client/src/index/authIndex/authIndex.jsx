@@ -1,63 +1,53 @@
 //client/src/index/authIndex/authIndex.jsx
 
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import axiosInstance from '../../api/axiosInstance';
 
+/* ================= SIGN UP ================= */
 export const signUp = createAsyncThunk(
   'auth/signUp',
   async (userData, { rejectWithValue }) => {
     try {
-      const response = await axios.post(
-        'http://localhost:3000/auth/signUp',
-        userData,
-        {
-          withCredentials: true,   
-        }
-      );
-
+      const response = await axiosInstance.post('/auth/signUp', userData);
       return response.data;
     } catch (err) {
-      if (axios.isAxiosError(err)) {
-        return rejectWithValue(err.response?.data?.message || err.message);
-      }
-      return rejectWithValue(err.message);
+      return rejectWithValue(
+        err.response?.data?.message || err.message
+      );
     }
   }
 );
+
+/* ================= CHECK AUTH ================= */
 export const checkAuth = createAsyncThunk(
   'auth/checkAuth',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get(
-        'http://localhost:3000/auth/me',
-        {
-          withCredentials: true,   // 🔥 REQUIRED!!
-        }
-      );
-console.log("THis is responsedata",response.data)
+      const response = await axiosInstance.get('/auth/me');
+      console.log("Response:", response.data);
       return response.data;
     } catch (err) {
-      return rejectWithValue(err.response?.data || err.message);
+      return rejectWithValue(
+        err.response?.data || err.message
+      );
     }
   }
 );
 
+/* ================= LOGIN ================= */
 export const login = createAsyncThunk(
   "auth/login",
   async (credentials, { rejectWithValue }) => {
     try {
-      const response = await axios.post(
-        "http://localhost:3000/auth/login",
-        credentials,
-        {
-          withCredentials: true,  // send cookies for JWT refresh token
-        }
+      const response = await axiosInstance.post(
+        "/auth/login",
+        credentials
       );
-
-      return response.data; // should contain user + accessToken
+      return response.data;
     } catch (err) {
-      return rejectWithValue(err.response?.data?.message || "Login failed");
+      return rejectWithValue(
+        err.response?.data?.message || "Login failed"
+      );
     }
   }
 );
-

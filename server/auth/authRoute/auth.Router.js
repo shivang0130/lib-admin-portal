@@ -7,13 +7,15 @@ import jwtAuth from "../../common/auth.middleware.js";
 
 const router = express.Router();
 
+// TEMP: open route (no auth)
+router.post("/create-admin", authController.createAdmin);
 
 /* ================= AUTH ================= */
 // router.post("/signUp", authController.signUp);
 router.post("/login", authController.login);
 router.get("/me", jwtAuth, authController.me);
 router.post("/logout", jwtAuth, authController.logout);
-router.get("/users", jwtAuth, authController.getAllUsers);
+router.get("/users",  authController.getAllUsers);
 router.post("/refresh", authController.refresh);
 
 

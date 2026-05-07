@@ -141,14 +141,55 @@ const authController = {
   },
 
   /* ================= GET ALL USERS ================= */
-async getAllUsers(req, res, next) {
-  try {
-    const users = await authRepo.getAllUsers();
-    return res.status(200).json({ data: users });
-  } catch (err) {
-    next(err);
+  async getAllUsers(req, res, next) {
+    try {
+      const users = await authRepo.getAllUsers();
+      return res.status(200).json({ data: users });
+    } catch (err) {
+      next(err);
+    }
+  },
+
+
+  /* ================= CREATE ADMIN ================= */
+  async createAdmin(req, res, next) {
+    try {
+      const { name, email, username, password } = req.body;
+
+      if (!email || !password) {
+        return res.status(400).json({
+          message: "Email and password are required",
+        });
+      }
+
+      // 🔐 hash password
+      const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+
+      // ✅ Efficient check
+      const userExists = await authRepo.isAnyUserExists();
+
+      if (userExists) {
+        return res.status(403).json({
+          message: "Admin already exists",
+        });
+      }
+
+      // 🧠 create user
+      const newUser = await authRepo.createUser({
+        name,
+        email,
+        username,
+        passwordHash,
+      });
+
+      return res.status(201).json({
+        message: "Admin created successfully",
+        user: newUser,
+      });
+    } catch (err) {
+      next(err);
+    }
   }
-},
 };
 
 export default authController;
